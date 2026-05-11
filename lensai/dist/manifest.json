@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "LensAI",
+  "version": "0.1.0",
+  "description": "Visual intelligence for any page. Lasso any region, ask any AI.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "service-worker-loader.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "assets/index.ts-loader-DXJBddzo.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "resources": [
+        "icons/*",
+        "assets/*",
+        "src/intelligence/ocr-worker.js",
+        "src/intelligence/ocr-worker.js.map",
+        "assets/storage-fZtnoZ4T.js",
+        "assets/storage-fZtnoZ4T.js.map",
+        "assets/preload-helper-CLcXU_4U.js",
+        "assets/preload-helper-CLcXU_4U.js.map",
+        "assets/hash-CCQMKrzt.js",
+        "assets/hash-CCQMKrzt.js.map",
+        "assets/html2canvas.esm-BfxBtG_O.js",
+        "assets/html2canvas.esm-BfxBtG_O.js.map",
+        "assets/index.ts-6qSkWYvc.js",
+        "assets/index.ts-6qSkWYvc.js.map"
+      ],
+      "use_dynamic_url": false
+    }
+  ]
+}
